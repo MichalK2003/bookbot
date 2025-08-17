@@ -8,8 +8,6 @@ def get_book_text(path):
     return f.read()
 
 def main():
-    book_path = sys.argv
-
     def print_report(path):
         book = get_book_text(path)
         letter_list = sort_dictionaty(book)
@@ -22,7 +20,15 @@ def main():
         for item in letter_list:
             print(f"{item['char']}: {item['num']}")
         print("============= END ===============")
+    
+    book_path = sys.argv
         
+    if len(book_path) != 2:
+        print("Usage: python3 main.py <path_to_book>")
+        sys.exit(1)
+    
+    book_path = sys.argv[1]
+    
     print_report(book_path)
     
 main()
