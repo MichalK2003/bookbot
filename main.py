@@ -1,5 +1,6 @@
+import sys
 from stats import get_word_count
-from stats import get_character_count
+from stats import sort_dictionaty
 
 def get_book_text(path):
     f = open(path)
@@ -7,10 +8,21 @@ def get_book_text(path):
     return f.read()
 
 def main():
-    book_text = get_book_text("books/frankenstein.txt")
-    word_count_result = get_word_count(book_text)
+    book_path = sys.argv
 
-    print(f"{word_count_result} words found in the document")
-    print(get_character_count(book_text))
+    def print_report(path):
+        book = get_book_text(path)
+        letter_list = sort_dictionaty(book)
+    
+        print("============ BOOKBOT ============")
+        print(f"Analyzing book found at {path}")
+        print("----------- Word Count ----------")
+        print(f"Found {get_word_count(book)} total words")
+        print("--------- Character Count -------")
+        for item in letter_list:
+            print(f"{item['char']}: {item['num']}")
+        print("============= END ===============")
+        
+    print_report(book_path)
     
 main()
